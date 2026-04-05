@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  flask1:
+    build: .
+  flask2:
+    build: .
+
+  nginx:
+    image: nginx
+    ports:
+      - "8083:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - flask1
+      - flask2

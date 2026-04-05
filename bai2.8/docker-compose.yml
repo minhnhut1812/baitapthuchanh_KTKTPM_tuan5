@@ -1,0 +1,13 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: mydb
+
+  app:
+    build: .
+    ports:
+      - "3009:3009"
+    depends_on:
+      - db
